@@ -1,0 +1,2 @@
+## JavaScript configuration
+There's another config file, but this time it's located in `assets/config/` directory. It allows you to modify the [Toast](http://materializecss.com/dialogs.html) messages and their dismissal time.
