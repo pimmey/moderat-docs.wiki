@@ -21,7 +21,10 @@ The color variables are defined in `components/variables.scss` file. We've also 
 You can also define your own media query ranges for small, middle and large displays.
 
 ### Jade
-This template engine runs on Node.js and allows you to be very flexible with your HTML layouts. The main file is `index.jade` and the AJAX pages are located in `pages` directory.
+This template engine runs on Node.js and allows you to be very flexible with your HTML layouts. The skeleton file is `base.jade`, it is being extended by all the versions. There are a few variables to take care of, if you want to create a new version:
+- block title — the title of the page
+- vars — `themeName` is used for body class name as well as Spiral Buffer's id and `additionalBodyClass` used to differentiate between dark and light versions
+- skin-script — to embed a skin-specific script
 
 ### Package managers
 
@@ -53,8 +56,8 @@ There's a number of plugins Gulp uses to run the required tasks, you can see tho
 
 #### Tasks
 The tasks themselves are pretty self-explanatory, we've also made sure to comment the file properly. There are:
-- `gulp sass` to build `oona.css` from `oona.scss`, as well as compile `linea.css` from `linea.scss`, using source maps.
-- `gulp min:css` to create `oona.min.css` and `lines.min.css`, which are optimised with cssnano and css-mqpacker. The file is placed in `assets/build/` directory. **Note**: This command depends on `gulp sass`, run it first.
+- `gulp sass` to build `moderat.css` from `moderat.scss`, as well as compile `linea.css` from `linea.scss`, using source maps.
+- `gulp min:css` to create `moderat.min.css` and `lines.min.css`, which are optimised with cssnano and css-mqpacker. The file is placed in `assets/build/` directory. **Note**: This command depends on `gulp sass`, run it first.
 - `gulp jade` to build the html files. You need to specify which files you want to compile. This task also beautifies the html, making it more readable and easier to modify
 - `gulp watch` that watches for the changes in your scss files, as well as jade files and runs appropriate commands (`sass` and `jade`) accordingly
 - `gulp imagemin` to optimise the images found in `assets/images/` directory
